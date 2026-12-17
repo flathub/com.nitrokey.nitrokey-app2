@@ -1,3 +1,4 @@
 {
+  "disable-llm-diagnosis": true,
   "only-arches": ["x86_64"]
 }
