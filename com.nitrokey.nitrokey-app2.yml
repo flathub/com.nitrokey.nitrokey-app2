@@ -38,6 +38,6 @@ modules:
   - install -Dm644 meta/nk-app2.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/${FLATPAK_ID}.png
   sources:
   - type: archive
-    url: https://github.com/Nitrokey/nitrokey-app2/archive/d84f8ca236c60b3b9e0308e5113fe91af5f76add.tar.gz
-    sha256: '72c61e5f91bc7760626dd1017d2272b7d38bf3d7c45c2c5e6c7239fb2d7a2d36'
+    url: https://github.com/Nitrokey/nitrokey-app2/archive/main.tar.gz
+    sha256: '5a5716839310eb78204a49a5c898c703fdfdd4b418382b93ec3cf0c25d140469'
 
