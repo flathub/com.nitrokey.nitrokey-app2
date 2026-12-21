@@ -4,7 +4,7 @@ build-backend = "poetry.core.masonry.api"
 
 [project]
 name = "nitrokeyapp"
-version = "2.7.1"
+version = "2.8.0"
 description = "Graphical application to manage Nitrokey devices"
 authors = [
   { name = "Nitrokey", email = "pypi@nitrokey.com" },
@@ -13,43 +13,45 @@ license = "Apache-2.0"
 readme = "README.md"
 repository = "https://github.com/nitrokey/nitrokey-app2"
 documentation = "https://docs.nitrokey.com/software/nk-app2/"
-requires-python = ">=3.10,<3.15"
-dynamic = [
-  "classifiers",
-  "dependencies",
-]
+requires-python = ">=3.11,<3.15"
+dynamic = ["classifiers"]
 packages = [
   {include = "nitrokeyapp"}
 ]
+dependencies = [
+  "click >=8, <9",
+  "fido2 >=2, <3",
+  "nitrokey >=0.5, <0.6",
+  "pySide6 >=6.6.0",
+  "pywin32 >=305 ; sys_platform == 'win32'",
+  "usb-monitor >=1.21, <2",
+  "certifi >=2026.10.23",
+]
+
+[project.optional-dependencies]
+pcsc = [
+  "nitrokey[ccid]",
+]
 
 [project.scripts]
-nitrokeyapp = "nitrokeyapp.__main__:main"
+nitrokey-app2 = "nitrokeyapp.__main__:main"
+
+[dependency-groups]
+dev = [
+  "mypy >=2.4, <3",
+  "PySide6-stubs >=6.6.0",
+  "ruff >=0.17, <0.18",
+]
+deploy = [
+  "packaging >=26.2, <27 ; sys_platform == 'win32'",
+  "pyinstaller >=6.18.0, <7",
+]
 
 [tool.poetry]
 classifiers = [
   "Intended Audience :: Developers",
   "Intended Audience :: End Users/Desktop",
 ]
-
-[tool.poetry.dependencies]
-fido2 = "^2"
-nitrokey = "=0.5.0-rc.2"
-pySide6 = ">=6.6.0"
-pywin32 = { version = ">=305", markers = "sys_platform =='win32'" }
-usb-monitor = "^1.21"
-
-[project.optional-dependencies]
-pcsc = ["nitrokey[pcsc]"]
-
-
-[tool.poetry.group.dev.dependencies]
-PySide6-stubs = "^6.4.2"
-ruff = "^0.14"
-mypy = ">=1.18,<1.19"
-
-[tool.poetry.group.deploy.dependencies]
-pyinstaller = "^6.18.0"
-pyinstaller-versionfile = { version = "2.1.1", markers = "sys_platform=='win32'" }
 
 [tool.ruff]
 line-length = 100
@@ -70,7 +72,7 @@ split-on-trailing-comma = false
 
 [tool.mypy]
 show_error_codes = true
-python_version = "3.10"
+python_version = "3.11"
 
 [[tool.mypy.overrides]]
 module = [
@@ -95,3 +97,8 @@ module = [
   "usbmonitor.*",
 ]
 ignore_missing_imports = true
+
+[tool.uv]
+exclude-newer = "7 days"
+# Can be used to update packages to a version more recent what exclude-newer allows
+exclude-newer-package = { nitrokey = false }
